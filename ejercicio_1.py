@@ -58,8 +58,9 @@ try:
     while cantidad_proyectos <= 0: #validar que el numero no sea menor o igual a 0
         print("El valor ingresado no es valido, no puede ser menor o igual a 0.")
         cantidad_proyectos = int(input("Ingrese cantidad de proyectos:\n"))
-    
-    for x in range (1,cantidad_proyectos+1): #ejecutar codigo la cantidad de proyectos que haya
+        
+    #ejecutar codigo la cantidad de proyectos que haya
+    for x in range (1,cantidad_proyectos+1): 
         nombre = input(f"Ingrese nombre proyecto {x}:\n")
         while len(nombre) < 6 or " " in nombre : #verificar que el nombre sea de al menos 6 caracteres y que no tenga espacio
             print("El nombre del proyecto debe tener al menos 6 caracteres y no tener espacio.")
@@ -74,6 +75,8 @@ try:
         #contador presupuesto tactico
         elif presupuesto <= 80000: 
             contador_tactico = contador_tactico + 1
+    
+    #prints
     print("\n----Resumen----\n")
     print(f"¡La empresa cuenta con {contador_estrategico} proyectos Estratégicos y {contador_tactico} proyectos Tácticos! ¡Ejecución autorizada!")
 except:

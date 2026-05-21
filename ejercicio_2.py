@@ -99,12 +99,15 @@ try:
         
         #opcion 3
         elif menu == 3:
-            liberar = int(input("\nIngrese cuantas estaciones desea liberar:\n"))
-            while liberar <= 0 or liberar > 25 or (liberar + contador_estaciones) > 25: #se revisa que no sea un valor negativo, no se liberen más de 25 estaciones y no se supere la capacidad maxima de 25 estaciones.
-                print("\nEl valor ingresado no puede ser menor que 0 o liberar más de la capacidad maxima (25 estaciones).")
+            if contador_estaciones == 25: #revisar si esta a capacidad maxima
+                print("\nCapacidad de estaciones al maximo.")
+            else:
                 liberar = int(input("\nIngrese cuantas estaciones desea liberar:\n"))
-            contador_liberaciones = contador_liberaciones + liberar
-            contador_estaciones = contador_estaciones + liberar #el otro contador loco
+                while liberar <= 0 or liberar > 25 or (liberar + contador_estaciones) > 25: #se revisa que no sea un valor negativo, no se liberen más de 25 estaciones y no se supere la capacidad maxima de 25 estaciones.
+                    print("\nEl valor ingresado no puede ser menor que 0 o liberar más de la capacidad maxima (25 estaciones).")
+                    liberar = int(input("\nIngrese cuantas estaciones desea liberar:\n"))
+                contador_liberaciones = contador_liberaciones + liberar
+                contador_estaciones = contador_estaciones + liberar #el otro contador loco
 
         #opcion 4
         elif menu == 4:

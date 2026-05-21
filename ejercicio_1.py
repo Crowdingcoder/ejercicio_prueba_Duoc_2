@@ -31,7 +31,7 @@ os.system("clear")
 #4. Clasificación del Proyecto
 #Dependiendo del presupuesto ingresado:
 #	Si el presupuesto es mayor a 80000, el proyecto será Estratégico.
-#	Si el presupuesto es menor o igual a 80, el proyecto será Táctico.
+#	Si el presupuesto es menor o igual a 80000, el proyecto será Táctico.
 
 #5. Contadores Automáticos
 #El programa debe llevar un conteo durante el registro:
@@ -45,4 +45,37 @@ os.system("clear")
 #"¡La empresa cuenta con 4 Proyectos Estratégicos y 5 Proyectos Tácticos! ¡Ejecución autorizada!"
 
 
+#contadores
+contador_estrategico = 0
+contador_tactico = 0
+
+#inputs
+
+try:
+    print("Bienvenido a nuestro programa de administracion de proyectos.\n")
+    #ingreso cantidad proyectos
+    cantidad_proyectos = int(input("Ingrese cantidad de proyectos:\n"))
+    while cantidad_proyectos <= 0: #validar que el numero no sea menor o igual a 0
+        print("El valor ingresado no es valido, no puede ser menor o igual a 0.")
+        cantidad_proyectos = int(input("Ingrese cantidad de proyectos:\n"))
+    
+    for x in range (1,cantidad_proyectos+1): #ejecutar codigo la cantidad de proyectos que haya
+        nombre = input(f"Ingrese nombre proyecto {x}:\n")
+        while len(nombre) < 6 or " " in nombre : #verificar que el nombre sea de al menos 6 caracteres y que no tenga espacio
+            print("El nombre del proyecto debe tener al menos 6 caracteres y no tener espacio.")
+            nombre = input(f"Ingrese nombre proyecto {x}:\n")
+        presupuesto = int(input("Ingrese presupuesto proyecto:\n")) #verificar que el presupuesto sea positivo
+        while presupuesto <= 0:
+            print("¡Error presupuestario! Ingresa un número entero positivo para el presupuesto.")
+            presupuesto = int(input("Ingrese presupuesto proyecto:\n"))
+        #contador presupuesto estrategico
+        if presupuesto > 80000: 
+            contador_estrategico = contador_estrategico + 1
+        #contador presupuesto tactico
+        elif presupuesto <= 80000: 
+            contador_tactico = contador_tactico + 1
+    print("\n----Resumen----\n")
+    print(f"¡La empresa cuenta con {contador_estrategico} proyectos Estratégicos y {contador_tactico} proyectos Tácticos! ¡Ejecución autorizada!")
+except:
+    print("Un valor ingresado no es valido")
 
